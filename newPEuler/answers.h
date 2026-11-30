@@ -1,12 +1,10 @@
 #pragma once
-#include <iostream>
 #include "helpers.h"
-using std::cout; using std::cin; using std::endl;
 namespace answers {
 	void Q1();//sum of multipals of a and b.
 	void Q2();//sum of all even fib nums until x.
 	void Q3();//largest prime factor of x.
-	void Q4();//largest Palindrome that is a product of 2 a digit nums .
+	void Q4();//largest Palindrome that is a product of 2 a digit nums.
 	void Q5();//smallest evenly divisable number by 1...x.
 	void Q6();//difference between the sum of all the numbers until x squred and all the numbers squared until x. 
 	void Q7();//the nth prime number.
@@ -35,4 +33,5 @@ namespace answers {
 	void Q30();//finds the sum of all nums that are writen as the n'th power of their digits.
 	void Q31();//finds all the ways to make x pounds. (using 1p, 2p, 5p, 10p, 20p, 50p, £1 (100p), and £2 (200p)).
 	void Q32();//finds the sum of products that its multiplicand multiplier and it make have all the numbers 1-n once.
+	void Q33();//finds all the fractions that can be digit cancelled(ignoring tirvial ones).
 }

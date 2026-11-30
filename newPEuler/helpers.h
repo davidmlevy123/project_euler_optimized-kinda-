@@ -1,17 +1,9 @@
 #pragma once
 #include <vector>
-#include <chrono>
-#include <utility>
-#include <unordered_map>
 #include <string>
-#include <iostream>
-#include <algorithm>
-#include <fstream>
-#include <cmath>
-#include <set>
-#include <unordered_set>
+
 namespace helpers {
-	int GCD(int num1, int num2);
+	uint64_t GCD(uint64_t num1, uint64_t num2);
 	bool is_even(int num);
 	bool is_prime(const unsigned long long int num);
 	std::vector<bool> sieveB(const unsigned long long int max);
@@ -42,4 +34,6 @@ namespace helpers {
 	bool has_digit(uint64_t num, const int digit);
 	bool has_all_digits(const int num1, const int num2, const uint64_t ans, const int n);
 	bool is_pandigital(const int num1, const int num2, const uint64_t ans, const int n);
+	uint64_t remove_digit(const uint64_t num, const int digit);
+	std::pair<uint64_t, uint64_t> is_cancelable(const uint64_t num1, const uint64_t num2);
 }

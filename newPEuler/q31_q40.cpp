@@ -1,0 +1,179 @@
+#include "answers.h"
+#include <iostream>
+#include <chrono>
+#include <utility>
+#include <set>
+#include <unordered_set>
+
+using std::cout; using std::cin; using std::endl;
+
+namespace answers {
+
+	void Q31() {
+		int x, num_of_combos = 0;
+		cout << "enter the number(pounds) that you want all the combinations of coins to get to it: ";
+		cin >> x;
+		auto start = std::chrono::steady_clock::now();
+		const int coins[8] = { 1, 2, 5, 10, 20, 50, 100, 200 };
+		x = x * 100; // Switch x to pence.
+		long long int ans = helpers::count_combos(x, coins, 8);
+		auto stop = std::chrono::steady_clock::now();
+		cout << "there are: " << ans << " combos" << endl;
+		cout << endl << "-------------------------------------------------------------------------------------------------\n";
+		auto duration_micro = std::chrono::duration_cast<std::chrono::microseconds>(stop - start);
+		auto duration_mil = std::chrono::duration_cast<std::chrono::milliseconds>(stop - start);
+		auto duration_sec = std::chrono::duration_cast<std::chrono::seconds>(stop - start);
+		cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << std::endl;
+		cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << std::endl;
+		cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << std::endl;
+		cout << "-------------------------------------------------------------------------------------------------\n";
+	}
+	void Q32() {
+		int n;
+		uint64_t sum_of_pandigital_products = 0;
+		std::unordered_set<uint64_t> unique_products; // hash maps with all the unique products, we use it to avoid counting multiple times.
+		cout << "enter the number of digits to find the sum of all the pandigital products: ";
+		cin >> n;
+		std::chrono::steady_clock::time_point start = std::chrono::steady_clock::now();
+		int ciel = (n + 1) / 2;
+		int floor = n / 2;
+		uint64_t max_product = helpers::my_power(10, floor) - 1; // the max product is the max number with floor digits.
+		for (int d1 = 1; d1 <= ciel / 2; ++d1) {
+			int d2 = ciel - d1;
+
+			// we calculate the min and max multiplicand and multiplier based on the number of digits. We do it once to save time.
+			uint64_t max_multiplicand = helpers::my_power(10, d1) - 1; // the max multiplicand is the max number with d1 digits.
+			uint64_t min_multiplicand = helpers::my_power(10, d1 - 1); // the min multiplicand is the min number with d1 digits.
+			uint64_t max_multiplier = helpers::my_power(10, d2) - 1; // the max multiplier is the max number with d2 digits.
+			uint64_t min_multiplier = helpers::my_power(10, d2 - 1); // the min multiplier is the min number with d2 digits.
+
+			for (int i = min_multiplicand; i <= max_multiplicand; ++i) {
+				for (int j = min_multiplier; j <= max_multiplier; ++j) {
+					uint64_t product = i * j;
+					if (product > max_product) {
+						break; // if the product is bigger than the max product we break because all the other products will be bigger.
+					}
+					if (helpers::is_pandigital(i, j, product, n)) {
+						unique_products.insert(product);// add it if it is a pandigital product.
+					}
+				}
+			}
+		}
+		for (const auto& product : unique_products) {
+			sum_of_pandigital_products += product;
+		}
+		std::chrono::steady_clock::time_point stop = std::chrono::steady_clock::now();
+		cout << "the sum of all the pandigital products is: " << sum_of_pandigital_products << endl;
+		std::cout << "-------------------------------------------------------------------------------------------------\n";
+		auto duration_micro = std::chrono::duration_cast<std::chrono::microseconds>(stop - start);
+		auto duration_mil = std::chrono::duration_cast<std::chrono::milliseconds>(stop - start);
+		auto duration_sec = std::chrono::duration_cast<std::chrono::seconds>(stop - start);
+		std::cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << std::endl;
+		std::cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << std::endl;
+		std::cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << std::endl;
+		std::cout << "-------------------------------------------------------------------------------------------------\n";
+	}
+	void Q33() {
+		int num_of_digs;
+		uint64_t full_denom = 1, full_numi = 1;
+		std::set<std::pair<uint64_t, uint64_t>> unique_canceles;
+		cout << "enter the max number of digits for the numerator/denominator: ";
+		cin >> num_of_digs;
+		std::chrono::steady_clock::time_point start = std::chrono::steady_clock::now();
+		uint64_t max_num = helpers::my_power(10, num_of_digs);
+		for (int numerator = 10; numerator < max_num; ++numerator) {
+			for (int denominator = numerator + 1; denominator < max_num; ++denominator) {
+				std::pair<uint64_t, uint64_t> canceled_num = helpers::is_cancelable(numerator, denominator);
+				if (canceled_num.first != 0) {
+					unique_canceles.insert({ numerator, denominator });
+				}
+			}
+		}
+		std::chrono::steady_clock::time_point stop = std::chrono::steady_clock::now();
+		cout << "the amount of unique cancelable fractions is: " << unique_canceles.size() << std::endl;
+		for (const auto& fraction : unique_canceles) {
+			full_numi *= fraction.first;
+			full_denom *= fraction.second;
+			cout << fraction.first << "/" << fraction.second << " ";
+			uint64_t gcd = helpers::GCD(full_denom, full_numi);
+			full_numi /= gcd;
+			full_denom /= gcd;
+		}
+		// doesnt work dor 3+ becasue of overflow, can be fixed using bigint or primefactors with a vector for the number.
+		cout << endl << "the answer is: " << full_denom << endl;
+		std::cout << endl << "-------------------------------------------------------------------------------------------------\n";
+		auto duration_micro = std::chrono::duration_cast<std::chrono::microseconds>(stop - start);
+		auto duration_mil = std::chrono::duration_cast<std::chrono::milliseconds>(stop - start);
+		auto duration_sec = std::chrono::duration_cast<std::chrono::seconds>(stop - start);
+		std::cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << std::endl;
+		std::cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << std::endl;
+		std::cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << std::endl;
+		std::cout << "-------------------------------------------------------------------------------------------------\n";
+	}
+}
+
+namespace answers_for_testing {
+
+	long long int Q31() {
+		int x = 2, num_of_combos = 0;
+		const int coins[8] = { 1, 2, 5, 10, 20, 50, 100, 200 };
+		x = x * 100; // Switch x to pence.
+		long long int ans = helpers::count_combos(x, coins, 8);
+		return ans;
+	}
+	long long int Q32() {
+		int n = 9;
+		uint64_t sum_of_pandigital_products = 0;
+		std::unordered_set<uint64_t> unique_products; // hash maps with all the unique products, we use it to avoid counting multiple times.
+		int ciel = (n + 1) / 2;
+		int floor = n / 2;
+		uint64_t max_product = helpers::my_power(10, floor) - 1; // the max product is the max number with floor digits.
+		for (int d1 = 1; d1 <= ciel / 2; ++d1) {
+			int d2 = ciel - d1;
+
+			// we calculate the min and max multiplicand and multiplier based on the number of digits. We do it once to save time.
+			uint64_t max_multiplicand = helpers::my_power(10, d1) - 1; // the max multiplicand is the max number with d1 digits.
+			uint64_t min_multiplicand = helpers::my_power(10, d1 - 1); // the min multiplicand is the min number with d1 digits.
+			uint64_t max_multiplier = helpers::my_power(10, d2) - 1; // the max multiplier is the max number with d2 digits.
+			uint64_t min_multiplier = helpers::my_power(10, d2 - 1); // the min multiplier is the min number with d2 digits.
+
+			for (int i = min_multiplicand; i <= max_multiplicand; ++i) {
+				for (int j = min_multiplier; j <= max_multiplier; ++j) {
+					uint64_t product = i * j;
+					if (product > max_product) {
+						break; // if the product is bigger than the max product we break because all the other products will be bigger.
+					}
+					if (helpers::is_pandigital(i, j, product, n)) {
+						unique_products.insert(product);// add it if it is a pandigital product.
+					}
+				}
+			}
+		}
+		for (const auto& product : unique_products) {
+			sum_of_pandigital_products += product;
+		}
+		return sum_of_pandigital_products;
+	}
+	long long int Q33() {
+		int num_of_digs = 2;
+		uint64_t full_denom = 1, full_numi = 1;
+		std::set<std::pair<uint64_t, uint64_t>> unique_canceles;
+		uint64_t max_num = helpers::my_power(10, num_of_digs);
+		for (int numerator = 10; numerator < max_num; ++numerator) {
+			for (int denominator = numerator + 1; denominator < max_num; ++denominator) {
+				std::pair<uint64_t, uint64_t> canceled_num = helpers::is_cancelable(numerator, denominator);
+				if (canceled_num.first != 0) {
+					unique_canceles.insert({ numerator, denominator });
+				}
+			}
+		}
+		for (const auto& fraction : unique_canceles) {
+			full_numi *= fraction.first;
+			full_denom *= fraction.second;
+			uint64_t gcd = helpers::GCD(full_denom, full_numi);
+			full_numi /= gcd;
+			full_denom /= gcd;
+		}
+		return full_denom;
+	}
+}

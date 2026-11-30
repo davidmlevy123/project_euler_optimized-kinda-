@@ -1,8 +1,9 @@
 #include "helpers.h"
+
 namespace helpers {
-	int GCD(int num1, int num2) {
+	uint64_t GCD(uint64_t num1, uint64_t num2) {
 		while (num1 != 0) {
-			int temp = num1;
+			uint64_t temp = num1;
 			num1 = num2 % num1;
 			num2 = temp;
 		}
@@ -214,7 +215,6 @@ namespace helpers {
 	}
 	long long int factorial(const int n) {
 		if (n > 20) {
-			std::cout << "ERROR: Overflow.\n";
 			return -1;
 		}
 		unsigned long long int ans = 1;
@@ -325,5 +325,29 @@ namespace helpers {
 	}
 	bool is_pandigital(const int num1, const int num2, const uint64_t ans, const int n) {
 		return has_all_digits(num1, num2, ans, n);
+	}
+	uint64_t remove_digit(const uint64_t num, const int digit) {
+		std::string str_num = std::to_string(num);
+		int pos = str_num.find(digit + '0');
+		// if the digit is not found we return 0 because it is not cancelable.
+		if (pos == std::string::npos) {
+			return 0;
+		}
+		// removes only one digit.
+		str_num.erase(pos, 1);
+		if(str_num.empty()) {
+			return 0;
+		}
+		return std::stoll(str_num);
+	}
+	std::pair<uint64_t, uint64_t> is_cancelable(const uint64_t num1, const uint64_t num2) {
+		for (int d = 1; d <= 9; ++d) {
+			uint64_t new_num1 = remove_digit(num1, d);
+			uint64_t new_num2 = remove_digit(num2, d);
+			if (new_num1 != 0 && new_num2 != 0 && new_num1 * num2 == new_num2 * num1) {
+				return { new_num1, new_num2 };
+			}
+		}
+		return { 0,0 };
 	}
 }

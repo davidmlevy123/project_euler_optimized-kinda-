@@ -3,6 +3,7 @@
 #include "Benchmark.h"
 #include "answers_test.h"
 using std::cout; using std::cin; using std::endl;
+
 int main() {
 	int Qnum;
 	bool stop = false;
@@ -44,6 +45,7 @@ int main() {
 		case 30: answers::Q30(); break;
 		case 31: answers::Q31(); break;
 		case 32: answers::Q32(); break;
+		case 33: answers::Q33(); break;
 		case -1: {
 			int test_num, num_of_tests;
 			bool stop_test = false;
@@ -243,6 +245,12 @@ int main() {
 					cout << "enter amount of tests: ";
 					cin >> num_of_tests;
 					Utils::Benchmarker::MeasureAndPrint("Q32", answers_for_testing::Q32, num_of_tests);
+					break;
+				}
+				case 33: {
+					cout << "enter amount of tests: ";
+					cin >> num_of_tests;
+					Utils::Benchmarker::MeasureAndPrint("Q33", answers_for_testing::Q33, num_of_tests);
 					break;
 				}
 				default:
