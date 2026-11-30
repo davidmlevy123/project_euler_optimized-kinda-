@@ -1,4 +1,3 @@
-#include <iostream>
 #include "answers.h"
 #include "Benchmark.h"
 #include "answers_test.h"

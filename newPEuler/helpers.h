@@ -1,6 +1,4 @@
 #pragma once
-#include <vector>
-#include <string>
 
 namespace helpers {
 	uint64_t GCD(uint64_t num1, uint64_t num2);

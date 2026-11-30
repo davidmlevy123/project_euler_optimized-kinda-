@@ -1,6 +1,4 @@
 #include "answers.h"
-#include <iostream>
-#include <chrono>
 #include <unordered_map>
 
 using std::cout; using std::cin; using std::endl;

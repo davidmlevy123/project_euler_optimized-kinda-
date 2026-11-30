@@ -1,6 +1,5 @@
 #include "answers.h"
-#include <iostream>
-#include <chrono>
+
 using std::cout; using std::cin; using std::endl;
 
 namespace answers {

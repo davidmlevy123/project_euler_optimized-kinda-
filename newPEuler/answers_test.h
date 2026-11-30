@@ -1,5 +1,4 @@
 #pragma once
-#include <chrono>
 #include "helpers.h"
 namespace answers_for_testing {
 	long long int Q1();
