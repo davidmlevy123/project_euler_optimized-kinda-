@@ -125,6 +125,13 @@ void file_of_times::write_file() const {
 	}
 }
 
+void file_of_times::update_file() {
+	measure_runs();
+	if (use_files) {
+		write_file();
+	}
+}
+
 file_of_times::file_of_times(int num_of_questions, bool use_files, std::chrono::days reset_expected_run_times) {
 	this->num_of_questions = num_of_questions;
 	this->use_files = use_files;
@@ -132,8 +139,5 @@ file_of_times::file_of_times(int num_of_questions, bool use_files, std::chrono::
 	if (use_files && load_file()) {
 		return;
 	}
-	measure_runs();
-	if (use_files) {
-		write_file();
-	}
+	update_file();
 }
