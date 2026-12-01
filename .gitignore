@@ -361,3 +361,6 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Machine-specific benchmark run counts, regenerated automatically
+newPEuler/expected_run_times.txt

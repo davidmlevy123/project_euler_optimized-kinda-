@@ -1,29 +1,58 @@
 # Project Euler: Generalized & Optimized Solutions
 
-A collection of high-performance C++ solutions to Project Euler challenges. Unlike standard solutions that solve for fixed constants, this repository focuses on generalized algorithms capable of handling dynamic inputs and large-scale cases.
+A collection of high-performance C++ solutions to Project Euler challenges. Unlike standard solutions that solve for fixed constants, this repository focuses on generalized algorithms capable of handling dynamic inputs and large-scale cases. Problems 1–33 are currently solved.
 
 ## 🚀 Key Features
 
 * **Generalized Logic:** Every solution in the main mode is written to handle dynamic inputs, allowing for calculations like the n’th prime, custom grid sizes, or variable digit lengths, rather than just the specific Project Euler target.
 * **Performance Tracking:** Integrated time checks using `<chrono>` for every problem to ensure solutions stay within the "one-minute rule" (with outputs in microseconds, milliseconds, and seconds).
 * **The helpers Namespace:** A centralized library of reusable mathematical utilities, including optimized prime sieves, palindrome checkers, greatest common divisor (GCD) calculators, and string-based large number arithmetic.
-* **answer_test Mode:** A dedicated benchmarking framework (Benchmark.h) that allows for:
+* **Test Mode:** A dedicated benchmarking framework (Benchmark.h) that allows for:
   * **Stress Testing:** Running a hardcoded solution multiple times to calculate the average execution time.
   * **Verification:** Quickly retrieving the standard Project Euler answer for a specific problem.
+  * **Full Benchmark:** Benchmarking every problem in one go, with a run count picked per problem so each one takes roughly a second.
 
 ## 🛠 Project Structure
 
-* **main.cpp:** The core interactive CLI that routes between standard generalized problem solving and the testing suite.
-* **answers.h / answers.cpp:** The dynamic, generalized logic for problems.
-* **answers_test.h:** Hardcoded versions of the solutions specifically optimized for the benchmarker.
+* **main.cpp:** The interactive CLI. Routes between normal mode (generalized solving) and test mode (benchmarking), using lookup tables of the solutions.
+* **answers.h:** Declarations of the dynamic, generalized solutions (`answers` namespace).
+* **answers_test.h:** Declarations of the hardcoded versions of the solutions used by the benchmarker (`answers_for_testing` namespace).
+* **q01_10.cpp, q11_20.cpp, q21_30.cpp, q31_q40.cpp:** The solutions themselves, both the generalized and the hardcoded versions, grouped in tens.
 * **helpers.h / helpers.cpp:** The custom math and utility namespace.
 * **Benchmark.h:** The timing and performance measurement engine.
+* **test.h / test.cpp:** The `file_of_times` class, which decides how many runs each problem gets in the full benchmark.
+* **expected_run_times.txt:** The cache `file_of_times` reads and writes. Line 1 is the Unix time of the last update, then one run count per problem. It is generated automatically and is specific to the machine it was measured on.
+* **names.txt:** Input data for problem 22.
+* **pch.h / pch.cpp:** The precompiled header of standard library includes, force-included into every source file.
 
-## ⚙️ Running the Tests
+## ⚙️ Using the Program
 
-To test efficiency or solve a specific case, compile the project and use the interactive menu:
+Recommended: compile in Release mode, not Debug, so the timings mean something. From VS Code, use the **Build Release** or **Build Benchmark** task.
 
-1. Recommended to use Release mode instead of Debug mode for compiling. 
-2. Input `-1` to enter the `answer_test` mode.
-3. Input the desired problem number to test.
-4. Provide the number of iterations for the performance test. The system will run warmup cycles and output the standard Project Euler result along with the average microsecond execution time across all runs.
+### Normal mode
+
+The program starts here.
+
+* `1`–`33`: solve that problem. It asks for its own inputs (for example, problem 1 asks for the two numbers and the limit).
+* `-1`: go to test mode.
+* `0`: exit the program.
+
+### Test mode
+
+You stay in test mode until you enter `0`.
+
+* `1`–`33`: benchmark that problem. Enter the number of runs: the program prints the Project Euler answer, does one warmup run, then prints the average time per run (microseconds, milliseconds and seconds) and the total time.
+* `-1`: run the full benchmark over every problem.
+* `0`: return to normal mode.
+
+Invalid input (a number out of range, or a letter) prints a message and asks again.
+
+### How the full benchmark picks run counts
+
+The first full benchmark of a session loads `expected_run_times.txt`. If the file is missing, malformed, has the wrong number of problems, or is older than 30 days, every problem is timed once and the file is rewritten. Each problem gets `1 second / time of one run` runs: at least 1, capped at 1,000,000.
+
+The run counts come from a single cold run, so they are rough. Delete `expected_run_times.txt` to force them to be re-measured, for example after a big speed-up.
+
+## ⚠️ Benchmark Caveat
+
+The hardcoded test versions use fixed inputs, so the optimizer can compute some of them at compile time. In the current Release build, problems 6 and 28 (both closed-form formulas) compile down to returning the answer directly, so their benchmark times only measure the function call. All other problems do their real work at runtime.
