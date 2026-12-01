@@ -156,6 +156,7 @@
     <ClCompile Include="q11_20.cpp" />
     <ClCompile Include="q21_30.cpp" />
     <ClCompile Include="q31_q40.cpp" />
+    <ClCompile Include="test.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h" />
@@ -163,6 +164,7 @@
     <ClInclude Include="answers_test.h" />
     <ClInclude Include="Benchmark.h" />
     <ClInclude Include="helpers.h" />
+    <ClInclude Include="test.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -1,5 +1,4 @@
 #include "answers.h"
-#include <fstream>
 #include <algorithm>
 
 using std::cout; using std::cin; using std::endl;
