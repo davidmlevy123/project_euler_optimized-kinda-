@@ -108,7 +108,7 @@ int main() {
 	while (true) {
 		int mode;
 		print_menu("enter mode (1 normal, 2 tests, 3 full benchmark, 0 to end)");
-		cin >> mode;
+		read_int(mode);
 		print_separator();
 
 		if (mode == 0) {
