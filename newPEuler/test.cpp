@@ -1,55 +1,4 @@
 #include "test.h"
-#include "answers_test.h"
-
-namespace {
-	// Times a single run of func. The result is written to a volatile so the call can't be optimized away.
-	template <typename Func>
-	std::chrono::nanoseconds time_one_run(Func func) {
-		auto start = std::chrono::steady_clock::now();
-		auto result = func();
-		auto end = std::chrono::steady_clock::now();
-		volatile const char* sink = reinterpret_cast<volatile const char*>(&result);
-		(void)*sink;
-		return std::chrono::duration_cast<std::chrono::nanoseconds>(end - start);
-	}
-
-	// timers[i] times question i+1.
-	const std::array timers = {
-		+[] { return time_one_run(answers_for_testing::Q1); },
-		+[] { return time_one_run(answers_for_testing::Q2); },
-		+[] { return time_one_run(answers_for_testing::Q3); },
-		+[] { return time_one_run(answers_for_testing::Q4); },
-		+[] { return time_one_run(answers_for_testing::Q5); },
-		+[] { return time_one_run(answers_for_testing::Q6); },
-		+[] { return time_one_run(answers_for_testing::Q7); },
-		+[] { return time_one_run(answers_for_testing::Q8); },
-		+[] { return time_one_run(answers_for_testing::Q9); },
-		+[] { return time_one_run(answers_for_testing::Q10); },
-		+[] { return time_one_run(answers_for_testing::Q11); },
-		+[] { return time_one_run(answers_for_testing::Q12); },
-		+[] { return time_one_run(answers_for_testing::Q13); },
-		+[] { return time_one_run(answers_for_testing::Q14); },
-		+[] { return time_one_run(answers_for_testing::Q15); },
-		+[] { return time_one_run(answers_for_testing::Q16); },
-		+[] { return time_one_run(answers_for_testing::Q17); },
-		+[] { return time_one_run(answers_for_testing::Q18); },
-		+[] { return time_one_run(answers_for_testing::Q19); },
-		+[] { return time_one_run(answers_for_testing::Q20); },
-		+[] { return time_one_run(answers_for_testing::Q21); },
-		+[] { return time_one_run(answers_for_testing::Q22); },
-		+[] { return time_one_run(answers_for_testing::Q23); },
-		+[] { return time_one_run(answers_for_testing::Q24); },
-		+[] { return time_one_run(answers_for_testing::Q25); },
-		+[] { return time_one_run(answers_for_testing::Q26); },
-		+[] { return time_one_run(answers_for_testing::Q27); },
-		+[] { return time_one_run(answers_for_testing::Q28); },
-		+[] { return time_one_run(answers_for_testing::Q29); },
-		+[] { return time_one_run(answers_for_testing::Q30); },
-		+[] { return time_one_run(answers_for_testing::Q31); },
-		+[] { return time_one_run(answers_for_testing::Q32); },
-		+[] { return time_one_run(answers_for_testing::Q33); }
-	};
-}
 
 namespace {
 	int64_t now_in_seconds() {
@@ -94,7 +43,7 @@ bool file_of_times::load_file() {
 	while (in >> runs) {
 		loaded.push_back(runs);
 	}
-	if (!in.eof() || loaded.size() != std::min(static_cast<size_t>(num_of_questions), timers.size())) {
+	if (!in.eof() || loaded.size() != static_cast<size_t>(num_of_questions)) {
 		return false; // malformed or the question count changed
 	}
 	amount_of_runs = std::move(loaded);
@@ -105,11 +54,7 @@ void file_of_times::measure_runs() {
 	amount_of_runs.clear();
 	amount_of_runs.reserve(num_of_questions);
 	for (int i = 1; i <= num_of_questions; ++i) {
-		if (i > static_cast<int>(timers.size())) {
-			std::cout << "Q" << i << " has no benchmark, skipping\n";
-			break;
-		}
-		amount_of_runs.push_back(num_of_test_for_question(timers[i - 1]()));
+		amount_of_runs.push_back(num_of_test_for_question(time_question(i)));
 	}
 }
 
@@ -132,8 +77,9 @@ void file_of_times::update_file() {
 	}
 }
 
-file_of_times::file_of_times(int num_of_questions, bool use_files, std::chrono::days reset_expected_run_times) {
+file_of_times::file_of_times(int num_of_questions, std::chrono::nanoseconds (*time_question)(int question), bool use_files, std::chrono::days reset_expected_run_times) {
 	this->num_of_questions = num_of_questions;
+	this->time_question = time_question;
 	this->use_files = use_files;
 	this->reset_expected_run_times = reset_expected_run_times;
 	if (use_files && load_file()) {

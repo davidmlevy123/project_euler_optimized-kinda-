@@ -43,7 +43,8 @@ const std::array tests = {
 			+[](uint64_t runs) { bench_mark_function("Q30", answers_for_testing::Q30, runs); },
 			+[](uint64_t runs) { bench_mark_function("Q31", answers_for_testing::Q31, runs); },
 			+[](uint64_t runs) { bench_mark_function("Q32", answers_for_testing::Q32, runs); },
-			+[](uint64_t runs) { bench_mark_function("Q33", answers_for_testing::Q33, runs); }
+			+[](uint64_t runs) { bench_mark_function("Q33", answers_for_testing::Q33, runs); },
+			+[](uint64_t runs) { bench_mark_function("Q34", answers_for_testing::Q34, runs); },
 };
 const std::array questions = {
 answers::Q1,
@@ -79,36 +80,62 @@ answers::Q29,
 answers::Q30,
 answers::Q31,
 answers::Q32,
-answers::Q33
+answers::Q33,
+answers::Q34
 };
 
+// While set, bench_mark_function only times one run of the question into it (used by time_question).
+std::chrono::nanoseconds* one_run_time = nullptr;
+// Times one run of question (1-based) through the tests table, so new questions only need a line there.
+std::chrono::nanoseconds time_question(int question);
+
+bool read_int(int& value);
+void print_menu(std::string_view title);
+void print_separator();
+void question_mode();
 void full_bench_mark();
 void run_tests();
-bool read_int(int& value);
+void bad_mode();
+
+const std::array modes = {
+	bad_mode,
+	question_mode,
+	run_tests,
+	full_bench_mark,
+};
 
 int main() {
-	int question;
 	while (true) {
-		cout << "------------------------- enter question number(0 to end,-1 for tests) --------------------------\n\t\t\t\t\t      ";
-		if (!read_int(question)) {
-			if (cin.eof()) return 0;
-			cout << "not a number\n";
-			continue;
-		}
-		cout << "-------------------------------------------------------------------------------------------------\n";
-		if (question == 0) {
+		int mode;
+		print_menu("enter mode (1 normal, 2 tests, 3 full benchmark, 0 to end)");
+		cin >> mode;
+		print_separator();
+
+		if (mode == 0) {
 			return 0;
 		}
-		if (question == -1) {
-			run_tests();
+
+		// If the mode is a bad input we set to 0 so we can call the bad mode.
+		if (mode > 3 || mode < 1) {
+			mode = 0;
 		}
-		else if (question > 0 && question < static_cast<int>(questions.size())) {
-			questions[question]();
-		}
-		else {
-			cout << "not an answered question\n";
-		}
+		modes[mode]();
 	}
+}
+
+constexpr int line_width = 97; // same width as the ----- separator lines
+
+// Prints the title centered in a line of dashes, then moves the cursor to the middle of the next line for the input.
+void print_menu(std::string_view title) {
+	const int title_width = static_cast<int>(title.size()) + 2; // a space on each side
+	const int left = std::max(0, (line_width - title_width) / 2);
+	const int right = std::max(0, line_width - title_width - left);
+	cout << std::string(left, '-') << ' ' << title << ' ' << std::string(right, '-') << '\n'
+		<< std::string(line_width / 2, ' ');
+}
+
+void print_separator() {
+	cout << std::string(line_width, '-') << '\n';
 }
 
 // Reads an int. On bad input clears cin, drops the rest of the line and returns false.
@@ -123,8 +150,34 @@ bool read_int(int& value) {
 	return false;
 }
 
+void question_mode() {
+	int question;
+	while (true) {
+		print_menu("enter question number (0 to return)");
+		if (!read_int(question)) {
+			if (cin.eof()) return;
+			cout << "not a number\n";
+			continue;
+		}
+		print_separator();
+		if (question == 0) {
+			return;
+		}
+		else if (question > 0 && question < questions.size()) {
+			questions[question]();
+		}
+		else {
+			cout << "not an answered question\n";
+		}
+	}
+}
+
 template <typename Func>
 void bench_mark_function(const char* name, Func func, uint64_t runs) {
+	if (one_run_time != nullptr) {
+		*one_run_time = time_one_run(func);
+		return;
+	}
 	int n = static_cast<int>(std::min<uint64_t>(runs, std::numeric_limits<int>::max()));
 	if (runs == 0) {
 		cout << "enter amount of tests: ";
@@ -136,10 +189,25 @@ void bench_mark_function(const char* name, Func func, uint64_t runs) {
 	Utils::Benchmarker::MeasureAndPrint(name, func, n);
 }
 
+std::chrono::nanoseconds time_question(int question) {
+	std::chrono::nanoseconds time{};
+	one_run_time = &time;
+	tests[question](0);
+	one_run_time = nullptr;
+	return time;
+}
+
 // Benchmarks every question, each for the amount of runs stored in the times file.
 // The file is loaded (or re-measured if older than 30 days) on the first full benchmark only.
 void full_bench_mark() {
-	static file_of_times file_for_times(static_cast<int>(tests.size()) - 1); // tests[0] is a placeholder so tests[i] is question i
+	char ans;
+	print_menu("update the expected run times first? (y/n)");
+	cin >> ans;
+	print_separator();
+	static file_of_times file_for_times(tests.size() - 1, time_question); // tests[0] is a placeholder so tests[i] is question i
+	if (ans == 'y') {
+		file_for_times.update_file();
+	}
 	for (int i = 1; i < static_cast<int>(tests.size()); ++i) {
 		tests[i](file_for_times.runs_for_question(i));
 	}
@@ -149,17 +217,15 @@ void full_bench_mark() {
 void run_tests() {
 	int test_num;
 	while (true) {
-		cout << "------------------------- enter question to test(0 to return,-1 for full benchmark) -------------\n\t\t\t\t\t      ";
+		print_menu("enter question to test (0 to return)");
 		if (!read_int(test_num)) {
 			if (cin.eof()) return;
 			cout << "not a number\n";
 			continue;
 		}
+		print_separator();
 		if (test_num == 0) {
 			return;
-		}
-		if (test_num == -1) {
-			full_bench_mark();
 		}
 		else if (test_num > 0 && test_num < static_cast<int>(tests.size())) {
 			tests[test_num](0);
@@ -168,4 +234,9 @@ void run_tests() {
 			cout << "not a tested question\n";
 		}
 	}
+}
+
+void bad_mode() {
+	cout << "error: Bad mode number. \n";
+	return;
 }

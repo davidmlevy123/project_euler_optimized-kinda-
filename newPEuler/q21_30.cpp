@@ -309,7 +309,7 @@ namespace answers {
 		cout << "enter range for a and b: ";
 		cin >> min >> max;
 		auto start = std::chrono::steady_clock::now();
-		int max_b = helpers::logn(max, 2);
+		int max_b = helpers::my_log(max, 2);
 		std::vector<int> family_count(max_b + 1, 0);
 		for (int b = 1; b < max_b + 1; ++b) {
 			std::vector<char> found(b * max + 1, 0);
@@ -568,7 +568,7 @@ namespace answers_for_testing{
 	}
 	long long int Q29() {
 		int min = 2, max = 100;
-		int max_b = helpers::logn(max, 2);
+		int max_b = helpers::my_log(max, 2);
 		std::vector<int> family_count(max_b + 1, 0);
 		for (int b = 1; b < max_b + 1; ++b) {
 			std::vector<char> found(b * max + 1, 0);

@@ -273,7 +273,7 @@ namespace helpers {
 	long long int quadratic_formula(const int a, const int b, const int c, const int n) {
 		return ((a * n * n) + (b * n) + c);
 	}
-	int logn(int num, int base) {
+	int my_log(int num, int base) {
 			int temp = 2, ans = 0;
 		while (temp < num) {
 			ans++;
@@ -304,9 +304,16 @@ namespace helpers {
 		}
 		return sum;
 	}
+	long long int  number_of_ways_to_oder_alphabet_not_all_used(const std::vector<int>& digits, const int num_of_digs) {
+		uint64_t ans = 0;
+		for (int i = 1; i < num_of_digs; ++i) {
+			ans += number_of_ways_to_oder_alphabet(digits, i);
+		}
+		return ans;
+	}
 	bool has_digit(uint64_t num, const int digit) {
 		while (num > 0) {
-			if(num %10 == digit) {
+			if (num % 10 == digit) {
 				return true;
 			}
 			num /= 10;
@@ -349,5 +356,60 @@ namespace helpers {
 			}
 		}
 		return { 0,0 };
+	}
+	uint64_t factorial_max_digits(const int base) {
+		uint64_t cur_d = 1;
+		uint64_t fac = factorial(base - 1);
+		uint64_t cur_pow = 1;
+		while (cur_pow <= cur_d * fac) {
+			cur_pow *= base;
+			++cur_d;
+		}
+		return cur_d - 1;
+	}
+	bool is_digit_combo(uint64_t cur_sum, const int base, const std::vector<int>& combo, const int cur_len) {
+		uint32_t used = 0;
+		int count = 0;
+		while (cur_sum > 0) {
+			int digit = cur_sum % base;
+			cur_sum /= base;
+			++count;
+			if (count > cur_len) {
+				return false;
+			}
+			bool found = false;
+			for (int i = 0; i < cur_len; ++i) {
+				if ((used & (1u << i)) == 0 && combo[i] == digit) {
+					used |= (1u << i);
+					found = true;
+					break;
+				}
+			}
+			if (!found) {
+				return false;
+			}
+		}
+		return count == cur_len;
+	}
+	uint64_t dfs_digit_factorials_recursive( const int max_len, const int cur_len, const int min_dig, const uint64_t cur_sum, const std::vector<uint64_t>& digits_factrial, std::vector<int>& combo) {
+		uint64_t sum = 0;
+		if (cur_len >= 2) {
+			if (is_digit_combo(cur_sum, digits_factrial.size(), combo, cur_len)) {
+				sum += cur_sum;
+			}
+		}
+		if (cur_len == max_len) {
+			return sum;
+		}
+		for (int d = min_dig; d < digits_factrial.size(); ++d) {
+			combo[cur_len] = d;
+			sum += dfs_digit_factorials_recursive(max_len, cur_len + 1, d, cur_sum + digits_factrial[d], digits_factrial, combo);
+		}
+		return sum;
+	}
+	uint64_t dfs_digit_factorials(const int max_len, std::vector<uint64_t>& digits_factrial) {
+		std::vector<int> combo(max_len, 0);
+		uint64_t ans = dfs_digit_factorials_recursive(max_len, 0, 0, 0, digits_factrial, combo);
+		return ans;
 	}
 }

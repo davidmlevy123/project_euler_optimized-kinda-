@@ -34,4 +34,5 @@ namespace answers {
 	void Q31();//finds all the ways to make x pounds. (using 1p, 2p, 5p, 10p, 20p, 50p, £1 (100p), and £2 (200p)).
 	void Q32();//finds the sum of products that its multiplicand multiplier and it make have all the numbers 1-n once.
 	void Q33();//finds all the fractions that can be digit cancelled(ignoring tirvial ones).
+	void Q34();//finds the sum of all numbers that the sum of each digit factorial is the number in base B.
 }

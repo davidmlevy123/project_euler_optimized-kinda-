@@ -108,6 +108,32 @@ namespace answers {
 		std::cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << std::endl;
 		std::cout << "-------------------------------------------------------------------------------------------------\n";
 	}
+	void Q34() {
+		int base;
+		uint64_t sum = 0;
+		cout << "enter the base of the numbers for factorial: ";
+		cin >> base;
+		std::vector<uint64_t> digits_factrial(base, 0);
+		std::chrono::steady_clock::time_point start = std::chrono::steady_clock::now();
+		for (int i = 0; i < base; ++i) {
+			digits_factrial[i] = helpers::factorial(i);
+		}
+
+		uint64_t max_num_of_digits = helpers::factorial_max_digits(base);
+		sum = helpers::dfs_digit_factorials(max_num_of_digits, digits_factrial);
+
+		std::chrono::steady_clock::time_point stop = std::chrono::steady_clock::now();
+
+		cout << "the sum of all digit factorials in base " << base << " is: " << sum << endl;
+		std::cout << endl << "-------------------------------------------------------------------------------------------------\n";
+		auto duration_micro = std::chrono::duration_cast<std::chrono::microseconds>(stop - start);
+		auto duration_mil = std::chrono::duration_cast<std::chrono::milliseconds>(stop - start);
+		auto duration_sec = std::chrono::duration_cast<std::chrono::seconds>(stop - start);
+		std::cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << std::endl;
+		std::cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << std::endl;
+		std::cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << std::endl;
+		std::cout << "-------------------------------------------------------------------------------------------------\n";
+	}
 }
 
 namespace answers_for_testing {
@@ -173,5 +199,18 @@ namespace answers_for_testing {
 			full_denom /= gcd;
 		}
 		return full_denom;
+	}
+	long long int Q34() {
+		int base = 10;
+		uint64_t sum = 0;
+		std::vector<uint64_t> digits_factrial(base, 0);
+		std::chrono::steady_clock::time_point start = std::chrono::steady_clock::now();
+		for (int i = 0; i < base; ++i) {
+			digits_factrial[i] = helpers::factorial(i);
+		}
+
+		uint64_t max_num_of_digits = helpers::factorial_max_digits(base);
+		sum = helpers::dfs_digit_factorials(max_num_of_digits, digits_factrial);
+		return sum;
 	}
 }

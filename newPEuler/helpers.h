@@ -25,13 +25,18 @@ namespace helpers {
 	unsigned long long int round_down(int num, int round_to);
 	unsigned long long int recurring_cycle_length(int num);
 	long long int quadratic_formula(const int a, const int b, const int c, const int n);
-	int logn(int num, int base);
+	int my_log(int num, int base);
 	uint64_t my_power(int base, int power);
 	long long int count_combos(int x, const int* coins, int num_of_coins);
 	long long int number_of_ways_to_oder_alphabet(const std::vector<int>& digits, const int num_of_digs);
+	long long int  number_of_ways_to_oder_alphabet_not_all_used(const std::vector<int>& digits, const int num_of_digs);
 	bool has_digit(uint64_t num, const int digit);
 	bool has_all_digits(const int num1, const int num2, const uint64_t ans, const int n);
 	bool is_pandigital(const int num1, const int num2, const uint64_t ans, const int n);
 	uint64_t remove_digit(const uint64_t num, const int digit);
 	std::pair<uint64_t, uint64_t> is_cancelable(const uint64_t num1, const uint64_t num2);
+	uint64_t factorial_max_digits(const int base);
+	bool is_digit_combo(uint64_t cur_sum, const int base, const std::vector<int>& combo, const int cur_len);
+	uint64_t dfs_digit_factorials_recursive(const int max_len, const int cur_len, const int min_digit, const uint64_t cur_sum, const std::vector<uint64_t>& fact, std::vector<int>& combo);
+	uint64_t dfs_digit_factorials(const int max_len, std::vector<uint64_t>& digits_factrial);
 }
