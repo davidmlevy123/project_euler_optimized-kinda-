@@ -3,7 +3,7 @@
 #include "answers_test.h"
 #include "test.h"
 
-using std::cout; using std::cin; using std::endl;
+using std::cout; using std::cin;
 
 // runs == 0 means ask the user how many runs to do.
 template <typename Func>
@@ -45,6 +45,7 @@ const std::array tests = {
 			+[](uint64_t runs) { bench_mark_function("Q32", answers_for_testing::Q32, runs); },
 			+[](uint64_t runs) { bench_mark_function("Q33", answers_for_testing::Q33, runs); },
 			+[](uint64_t runs) { bench_mark_function("Q34", answers_for_testing::Q34, runs); },
+			+[](uint64_t runs) { bench_mark_function("Q35", answers_for_testing::Q35, runs); },
 };
 const std::array questions = {
 answers::Q1,
@@ -81,7 +82,8 @@ answers::Q30,
 answers::Q31,
 answers::Q32,
 answers::Q33,
-answers::Q34
+answers::Q34,
+answers::Q35,
 };
 
 // While set, bench_mark_function only times one run of the question into it (used by time_question).
@@ -108,7 +110,11 @@ int main() {
 	while (true) {
 		int mode;
 		print_menu("enter mode (1 normal, 2 tests, 3 full benchmark, 0 to end)");
-		read_int(mode);
+		if (!read_int(mode)) {
+			if (cin.eof()) return 0;
+			cout << "not a number\n";
+			continue;
+		}
 		print_separator();
 
 		if (mode == 0) {

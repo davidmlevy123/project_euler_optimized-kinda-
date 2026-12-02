@@ -1,6 +1,7 @@
 #pragma once
 
 namespace helpers {
+	void print_time(std::chrono::steady_clock::time_point start , std::chrono::steady_clock::time_point stop);
 	uint64_t GCD(uint64_t num1, uint64_t num2);
 	bool is_even(int num);
 	bool is_prime(const unsigned long long int num);
@@ -39,4 +40,7 @@ namespace helpers {
 	bool is_digit_combo(uint64_t cur_sum, const int base, const std::vector<int>& combo, const int cur_len);
 	uint64_t dfs_digit_factorials_recursive(const int max_len, const int cur_len, const int min_digit, const uint64_t cur_sum, const std::vector<uint64_t>& fact, std::vector<int>& combo);
 	uint64_t dfs_digit_factorials(const int max_len, std::vector<uint64_t>& digits_factrial);
+	void all_rotations(std::string& s_num, std::vector<uint64_t>& rotations);
+	bool all_rotations_prime(const uint64_t num);
+	void dfs_circular_primes(uint64_t cur_num, uint64_t max_num, std::unordered_set<uint64_t>& cprimes);
 }

@@ -1,7 +1,7 @@
 #include "answers.h"
 #include <algorithm>
 
-using std::cout; using std::cin; using std::endl;
+using std::cout; using std::cin;  
 
 namespace answers {
 
@@ -20,14 +20,14 @@ namespace answers {
 			}//if its a possible pair
 		}//for i
 		auto stop = std::chrono::steady_clock::now();
-		cout << "the sum of all the amicable pairs up to " << max_num << " is: " << sum_of_pairs << endl;
+		cout << "the sum of all the amicable pairs up to " << max_num << " is: " << sum_of_pairs << '\n';
 		cout << "-------------------------------------------------------------------------------------------------\n";
 		auto duration_micro = std::chrono::duration_cast<std::chrono::microseconds>(stop - start);
 		auto duration_mil = std::chrono::duration_cast<std::chrono::milliseconds>(stop - start);
 		auto duration_sec = std::chrono::duration_cast<std::chrono::seconds>(stop - start);
-		cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << std::endl;
-		cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << std::endl;
-		cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << std::endl;
+		cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << '\n';
+		cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << '\n';
+		cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << '\n';
 		cout << "-------------------------------------------------------------------------------------------------\n";
 	}
 	void Q22() {
@@ -62,14 +62,14 @@ namespace answers {
 		}
 		auto stop = std::chrono::steady_clock::now();
 		file_of_names.close();
-		cout << "the sum of the scores is: " << sum_of_scores << endl;
+		cout << "the sum of the scores is: " << sum_of_scores << '\n';
 		cout << "-------------------------------------------------------------------------------------------------\n";
 		auto duration_micro = std::chrono::duration_cast<std::chrono::microseconds>(stop - start);
 		auto duration_mil = std::chrono::duration_cast<std::chrono::milliseconds>(stop - start);
 		auto duration_sec = std::chrono::duration_cast<std::chrono::seconds>(stop - start);
-		cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << std::endl;
-		cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << std::endl;
-		cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << std::endl;
+		cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << '\n';
+		cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << '\n';
+		cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << '\n';
 		cout << "-------------------------------------------------------------------------------------------------\n";
 	}
 	void Q23() {
@@ -106,14 +106,14 @@ namespace answers {
 			}
 		}
 		auto stop = std::chrono::steady_clock::now();
-		cout << "the sum of all the non abundant sums until " << n << " is: " << sum_of_abundant_nums << endl;
+		cout << "the sum of all the non abundant sums until " << n << " is: " << sum_of_abundant_nums << '\n';
 		cout << "-------------------------------------------------------------------------------------------------\n";
 		auto duration_micro = std::chrono::duration_cast<std::chrono::microseconds>(stop - start);
 		auto duration_mil = std::chrono::duration_cast<std::chrono::milliseconds>(stop - start);
 		auto duration_sec = std::chrono::duration_cast<std::chrono::seconds>(stop - start);
-		cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << std::endl;
-		cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << std::endl;
-		cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << std::endl;
+		cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << '\n';
+		cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << '\n';
+		cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << '\n';
 		cout << "-------------------------------------------------------------------------------------------------\n";
 	}
 	void Q24() {
@@ -161,13 +161,13 @@ namespace answers {
 		for (int i = 0; i < ans.size(); ++i) {
 			cout << ans[i];
 		}
-		cout << endl << "-------------------------------------------------------------------------------------------------\n";
+		cout << '\n' << "-------------------------------------------------------------------------------------------------\n";
 		auto duration_micro = std::chrono::duration_cast<std::chrono::microseconds>(stop - start);
 		auto duration_mil = std::chrono::duration_cast<std::chrono::milliseconds>(stop - start);
 		auto duration_sec = std::chrono::duration_cast<std::chrono::seconds>(stop - start);
-		cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << std::endl;
-		cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << std::endl;
-		cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << std::endl;
+		cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << '\n';
+		cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << '\n';
+		cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << '\n';
 		cout << "-------------------------------------------------------------------------------------------------\n";
 	}
 	void Q25() {
@@ -196,13 +196,13 @@ namespace answers {
 		}
 		auto stop = std::chrono::steady_clock::now();
 		cout << "the first fib number with " << num_of_digs << " digits is the " << place << " fib number\n";
-		cout << endl << "-------------------------------------------------------------------------------------------------\n";
+		cout << '\n' << "-------------------------------------------------------------------------------------------------\n";
 		auto duration_micro = std::chrono::duration_cast<std::chrono::microseconds>(stop - start);
 		auto duration_mil = std::chrono::duration_cast<std::chrono::milliseconds>(stop - start);
 		auto duration_sec = std::chrono::duration_cast<std::chrono::seconds>(stop - start);
-		cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << std::endl;
-		cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << std::endl;
-		cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << std::endl;
+		cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << '\n';
+		cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << '\n';
+		cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << '\n';
 		cout << "-------------------------------------------------------------------------------------------------\n";
 	}
 	void Q26() {
@@ -220,14 +220,14 @@ namespace answers {
 			}
 		}
 		auto stop = std::chrono::steady_clock::now();
-		cout << "the number with the longest recurring cycle is: " << max_num << " with a cycle length of: " << max_length << endl;
-		cout << endl << "-------------------------------------------------------------------------------------------------\n";
+		cout << "the number with the longest recurring cycle is: " << max_num << " with a cycle length of: " << max_length << '\n';
+		cout << '\n' << "-------------------------------------------------------------------------------------------------\n";
 		auto duration_micro = std::chrono::duration_cast<std::chrono::microseconds>(stop - start);
 		auto duration_mil = std::chrono::duration_cast<std::chrono::milliseconds>(stop - start);
 		auto duration_sec = std::chrono::duration_cast<std::chrono::seconds>(stop - start);
-		cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << std::endl;
-		cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << std::endl;
-		cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << std::endl;
+		cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << '\n';
+		cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << '\n';
+		cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << '\n';
 		cout << "-------------------------------------------------------------------------------------------------\n";
 	}
 	void Q27() {
@@ -276,14 +276,14 @@ namespace answers {
 			}
 		}
 		auto stop = std::chrono::steady_clock::now();
-		cout << "The maximum number of primes produced is: " << max_num_of_primes << " with a:" << best_a << " and b:" << best_b << " that have a product of: " << a_times_b_for_max << endl;
-		cout << endl << "-------------------------------------------------------------------------------------------------\n";
+		cout << "The maximum number of primes produced is: " << max_num_of_primes << " with a:" << best_a << " and b:" << best_b << " that have a product of: " << a_times_b_for_max << '\n';
+		cout << '\n' << "-------------------------------------------------------------------------------------------------\n";
 		auto duration_micro = std::chrono::duration_cast<std::chrono::microseconds>(stop - start);
 		auto duration_mil = std::chrono::duration_cast<std::chrono::milliseconds>(stop - start);
 		auto duration_sec = std::chrono::duration_cast<std::chrono::seconds>(stop - start);
-		cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << std::endl;
-		cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << std::endl;
-		cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << std::endl;
+		cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << '\n';
+		cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << '\n';
+		cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << '\n';
 		cout << "-------------------------------------------------------------------------------------------------\n";
 	}
 	void Q28() {
@@ -294,14 +294,14 @@ namespace answers {
 		n = (n - 1) / 2;// the amount of rings is (n-1)/2 because each ring goes around twice so we divide by 2 we removed 1 becasue we ignore the middle which only goes once(one number).
 		long long int sum = (16 * n * n * n + 30 * n * n + 26 * n) / 3 + 1;// furmula found using finite seires 
 		auto stop = std::chrono::steady_clock::now();
-		cout << "the sum of the diagonals is: " << sum << endl;
-		cout << endl << "-------------------------------------------------------------------------------------------------\n";
+		cout << "the sum of the diagonals is: " << sum << '\n';
+		cout << '\n' << "-------------------------------------------------------------------------------------------------\n";
 		auto duration_micro = std::chrono::duration_cast<std::chrono::microseconds>(stop - start);
 		auto duration_mil = std::chrono::duration_cast<std::chrono::milliseconds>(stop - start);
 		auto duration_sec = std::chrono::duration_cast<std::chrono::seconds>(stop - start);
-		cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << std::endl;
-		cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << std::endl;
-		cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << std::endl;
+		cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << '\n';
+		cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << '\n';
+		cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << '\n';
 		cout << "-------------------------------------------------------------------------------------------------\n";
 	}
 	void Q29() {
@@ -340,14 +340,14 @@ namespace answers {
 			}
 		}
 		auto stop = std::chrono::steady_clock::now();
-		cout << "the number of unique powers is: " << total_unique_pointers << endl;
-		cout << endl << "-------------------------------------------------------------------------------------------------\n";
+		cout << "the number of unique powers is: " << total_unique_pointers << '\n';
+		cout << '\n' << "-------------------------------------------------------------------------------------------------\n";
 		auto duration_micro = std::chrono::duration_cast<std::chrono::microseconds>(stop - start);
 		auto duration_mil = std::chrono::duration_cast<std::chrono::milliseconds>(stop - start);
 		auto duration_sec = std::chrono::duration_cast<std::chrono::seconds>(stop - start);
-		cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << std::endl;
-		cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << std::endl;
-		cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << std::endl;
+		cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << '\n';
+		cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << '\n';
+		cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << '\n';
 		cout << "-------------------------------------------------------------------------------------------------\n";
 	}
 	void Q30() {
@@ -378,14 +378,14 @@ namespace answers {
 			}
 		}
 		auto stop = std::chrono::steady_clock::now();
-		cout << "the sum of all the numbers that can be written as a sum of " << n << "th powers is: " << sum_of_nums << endl;
-		cout << endl << "-------------------------------------------------------------------------------------------------\n";
+		cout << "the sum of all the numbers that can be written as a sum of " << n << "th powers is: " << sum_of_nums << '\n';
+		cout << '\n' << "-------------------------------------------------------------------------------------------------\n";
 		auto duration_micro = std::chrono::duration_cast<std::chrono::microseconds>(stop - start);
 		auto duration_mil = std::chrono::duration_cast<std::chrono::milliseconds>(stop - start);
 		auto duration_sec = std::chrono::duration_cast<std::chrono::seconds>(stop - start);
-		cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << std::endl;
-		cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << std::endl;
-		cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << std::endl;
+		cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << '\n';
+		cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << '\n';
+		cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << '\n';
 		cout << "-------------------------------------------------------------------------------------------------\n";
 	}
 }

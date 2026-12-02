@@ -35,4 +35,5 @@ namespace answers {
 	void Q32();//finds the sum of products that its multiplicand multiplier and it make have all the numbers 1-n once.
 	void Q33();//finds all the fractions that can be digit cancelled(ignoring tirvial ones).
 	void Q34();//finds the sum of all numbers that the sum of each digit factorial is the number in base B.
+	void Q35();//finds all the cicular primes until n.
 }

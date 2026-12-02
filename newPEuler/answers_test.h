@@ -34,4 +34,5 @@ namespace answers_for_testing {
 	long long int Q32();
 	long long int Q33();
 	long long int Q34();
+	long long int Q35();
 }

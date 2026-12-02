@@ -1,6 +1,16 @@
 #include "helpers.h"
 
 namespace helpers {
+	void print_time(std::chrono::steady_clock::time_point start, std::chrono::steady_clock::time_point stop) {
+		std::cout << '\n' << "-------------------------------------------------------------------------------------------------\n";
+		auto duration_micro = std::chrono::duration_cast<std::chrono::microseconds>(stop - start);
+		auto duration_mil = std::chrono::duration_cast<std::chrono::milliseconds>(stop - start);
+		auto duration_sec = std::chrono::duration_cast<std::chrono::seconds>(stop - start);
+		std::cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << '\n';
+		std::cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << '\n';
+		std::cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << '\n';
+		std::cout << "-------------------------------------------------------------------------------------------------\n";
+	}
 	uint64_t GCD(uint64_t num1, uint64_t num2) {
 		while (num1 != 0) {
 			uint64_t temp = num1;
@@ -13,6 +23,9 @@ namespace helpers {
 		return (num & 1) == 0;
 	}
 	bool is_prime(const unsigned long long int num) {
+		if (num == 0) {
+			return false;
+		}
 		if (num == 2 || num == 3) {
 			return true;
 		}
@@ -411,5 +424,46 @@ namespace helpers {
 		std::vector<int> combo(max_len, 0);
 		uint64_t ans = dfs_digit_factorials_recursive(max_len, 0, 0, 0, digits_factrial, combo);
 		return ans;
+	}
+	void all_rotations(std::string& s_num, std::vector<uint64_t>& rotations) {
+		for (int i = 0; i < s_num.length() - 1; ++i) {
+			// We create the new number that starts at place 1 in the string and add the first dig to the end.
+			s_num = s_num.substr(1) + s_num[0];
+			rotations[i] = stoull(s_num);
+		}
+	}
+	bool all_rotations_prime(const uint64_t num) {
+		if (num < 10) {
+			return true;
+		}
+		std::string s_num = std::to_string(num);
+		std::vector<uint64_t> rotations(s_num.size() - 1 , 0);
+		all_rotations(s_num, rotations);
+		for (size_t i = 0; i < rotations.size(); ++i) {
+			// We also stop when we get to a bigger number 
+			if (!is_prime(rotations[i])) {
+				return false;
+			}
+			
+		}
+		return true;
+
+	}
+	void dfs_circular_primes(uint64_t cur_num, uint64_t max_num, std::unordered_set<uint64_t>& cprimes) {
+		// All circular prime numbers must be made up of prime digits. 
+		const int digits[] = { 1,3,7,9 };
+		// We go over all the digits and do dfs.
+		for (int i = 0; i < 4; ++i) {
+			// We do this so the dfs of 1 will have 1 -> 11,13,17,19 -> 111,113,117,119,131... (it actually goes down each route then moves to the next, 1->11->111...)
+			uint64_t next = cur_num * 10 + digits[i];
+			if (next > max_num) {
+				return;
+			}
+			// We do work on next not cur.
+			if (is_prime(next) && all_rotations_prime(next)) {
+				cprimes.insert(next);
+			}
+			dfs_circular_primes(next, max_num, cprimes);
+		}
 	}
 }

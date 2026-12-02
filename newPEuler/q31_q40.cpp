@@ -1,9 +1,8 @@
 #include "answers.h"
 #include <utility>
 #include <set>
-#include <unordered_set>
 
-using std::cout; using std::cin; using std::endl;
+using std::cout; using std::cin;
 
 namespace answers {
 
@@ -16,14 +15,14 @@ namespace answers {
 		x = x * 100; // Switch x to pence.
 		long long int ans = helpers::count_combos(x, coins, 8);
 		auto stop = std::chrono::steady_clock::now();
-		cout << "there are: " << ans << " combos" << endl;
-		cout << endl << "-------------------------------------------------------------------------------------------------\n";
+		cout << "there are: " << ans << " combos" << '\n';
+		cout << '\n' << "-------------------------------------------------------------------------------------------------\n";
 		auto duration_micro = std::chrono::duration_cast<std::chrono::microseconds>(stop - start);
 		auto duration_mil = std::chrono::duration_cast<std::chrono::milliseconds>(stop - start);
 		auto duration_sec = std::chrono::duration_cast<std::chrono::seconds>(stop - start);
-		cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << std::endl;
-		cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << std::endl;
-		cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << std::endl;
+		cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << '\n';
+		cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << '\n';
+		cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << '\n';
 		cout << "-------------------------------------------------------------------------------------------------\n";
 	}
 	void Q32() {
@@ -61,14 +60,14 @@ namespace answers {
 			sum_of_pandigital_products += product;
 		}
 		std::chrono::steady_clock::time_point stop = std::chrono::steady_clock::now();
-		cout << "the sum of all the pandigital products is: " << sum_of_pandigital_products << endl;
+		cout << "the sum of all the pandigital products is: " << sum_of_pandigital_products << '\n';
 		std::cout << "-------------------------------------------------------------------------------------------------\n";
 		auto duration_micro = std::chrono::duration_cast<std::chrono::microseconds>(stop - start);
 		auto duration_mil = std::chrono::duration_cast<std::chrono::milliseconds>(stop - start);
 		auto duration_sec = std::chrono::duration_cast<std::chrono::seconds>(stop - start);
-		std::cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << std::endl;
-		std::cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << std::endl;
-		std::cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << std::endl;
+		std::cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << '\n';
+		std::cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << '\n';
+		std::cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << '\n';
 		std::cout << "-------------------------------------------------------------------------------------------------\n";
 	}
 	void Q33() {
@@ -88,7 +87,7 @@ namespace answers {
 			}
 		}
 		std::chrono::steady_clock::time_point stop = std::chrono::steady_clock::now();
-		cout << "the amount of unique cancelable fractions is: " << unique_canceles.size() << std::endl;
+		cout << "the amount of unique cancelable fractions is: " << unique_canceles.size() << '\n';
 		for (const auto& fraction : unique_canceles) {
 			full_numi *= fraction.first;
 			full_denom *= fraction.second;
@@ -98,14 +97,14 @@ namespace answers {
 			full_denom /= gcd;
 		}
 		// doesnt work dor 3+ becasue of overflow, can be fixed using bigint or primefactors with a vector for the number.
-		cout << endl << "the answer is: " << full_denom << endl;
-		std::cout << endl << "-------------------------------------------------------------------------------------------------\n";
+		cout << '\n' << "the answer is: " << full_denom << '\n';
+		 std::cout << '\n' << "-------------------------------------------------------------------------------------------------\n";
 		auto duration_micro = std::chrono::duration_cast<std::chrono::microseconds>(stop - start);
 		auto duration_mil = std::chrono::duration_cast<std::chrono::milliseconds>(stop - start);
 		auto duration_sec = std::chrono::duration_cast<std::chrono::seconds>(stop - start);
-		std::cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << std::endl;
-		std::cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << std::endl;
-		std::cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << std::endl;
+		std::cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << '\n';
+		std::cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << '\n';
+		std::cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << '\n';
 		std::cout << "-------------------------------------------------------------------------------------------------\n";
 	}
 	void Q34() {
@@ -124,15 +123,28 @@ namespace answers {
 
 		std::chrono::steady_clock::time_point stop = std::chrono::steady_clock::now();
 
-		cout << "the sum of all digit factorials in base " << base << " is: " << sum << endl;
-		std::cout << endl << "-------------------------------------------------------------------------------------------------\n";
-		auto duration_micro = std::chrono::duration_cast<std::chrono::microseconds>(stop - start);
-		auto duration_mil = std::chrono::duration_cast<std::chrono::milliseconds>(stop - start);
-		auto duration_sec = std::chrono::duration_cast<std::chrono::seconds>(stop - start);
-		std::cout << "Time taken: " << (long double)duration_micro.count() << " microseconds" << std::endl;
-		std::cout << "Time taken: " << (long double)duration_mil.count() << " milliseconds" << std::endl;
-		std::cout << "Time taken: " << (long double)duration_sec.count() << " seconds" << std::endl;
-		std::cout << "-------------------------------------------------------------------------------------------------\n";
+		cout << "the sum of all digit factorials in base " << base << " is: " << sum << '\n';
+		helpers::print_time(start, stop);
+	}
+	void Q35() {
+		uint64_t max_num;
+		std::unordered_set<uint64_t> cprimes;
+		cout << "enter the max numeber that you want all the cicular primes until: ";
+		cin >> max_num;
+		std::chrono::steady_clock::time_point start = std::chrono::steady_clock::now();
+		cprimes.insert(2);
+		cprimes.insert(3);
+		cprimes.insert(5);
+		cprimes.insert(7);
+		helpers::dfs_circular_primes(0, max_num, cprimes);
+		std::chrono::steady_clock::time_point stop = std::chrono::steady_clock::now();
+		cout << "The amount of cicular primes until " << max_num << " is: " << cprimes.size() << '\n';
+		for (auto it : cprimes) {
+			cout << it << " ";
+		}
+		cout << '\n';
+		helpers::print_time(start, stop);
+
 	}
 }
 
@@ -212,5 +224,15 @@ namespace answers_for_testing {
 		uint64_t max_num_of_digits = helpers::factorial_max_digits(base);
 		sum = helpers::dfs_digit_factorials(max_num_of_digits, digits_factrial);
 		return sum;
+	}
+	long long int Q35() {
+		uint64_t max_num = 1000000;
+		std::unordered_set<uint64_t> cprimes;
+		cprimes.insert(2);
+		cprimes.insert(3);
+		cprimes.insert(5);
+		cprimes.insert(7);
+		helpers::dfs_circular_primes(0, max_num, cprimes);
+		return cprimes.size();
 	}
 }
